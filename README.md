@@ -1,4 +1,4 @@
-
+﻿
 # My Study Planner
 
 A Flutter application developed for the Mobile App Development (Dart & Flutter) course at the University of Lay Adventists of Kigali (UNILAK).
@@ -44,6 +44,17 @@ The application helps students organize study goals by subject, planned study ho
 - Used setState() to update the interface.
 - Displayed completed goals with a strikethrough.
 
+### Phase 3 — Statistics & Cards
+
+- Added a statistics summary row with three cards.
+- Displayed total study hours, completed goals, and remaining goals.
+- Used fold() to calculate total study hours.
+- Used where() to count completed and remaining goals.
+- Created a reusable StatCard StatelessWidget.
+- Used Row and Expanded to distribute the cards evenly.
+- Added an empty-state message when no goals exist.
+- Updated statistics automatically after adding, completing, or deleting goals.
+
 ## Screenshots
 
 ### Phase 1 — Static Screen
@@ -58,13 +69,29 @@ The application helps students organize study goals by subject, planned study ho
 
 ![Phase 2 After](screenshots/phase2_after.png)
 
+### Phase 3 — Initial Statistics
+
+![Phase 3 Initial](screenshots/phase3_initial.png)
+
+### Phase 3 — Completed Goal
+
+![Phase 3 Completed](screenshots/phase3_completed.png)
+
+### Phase 3 — Updated Statistics
+
+![Phase 3 Updated](screenshots/phase3_updated.png)
+
+### Phase 3 — Empty State
+
+![Phase 3 Empty](screenshots/phase3_empty.png)
+
 ## Project Progress
 
 | Phase | Description | Status |
 |---|---|---|
 | 1 | Static Screen | Completed |
 | 2 | Working List | Completed |
-| 3 | Statistics & Cards | Not Started |
+| 3 | Statistics & Cards | Completed |
 | 4 | Second Screen | Not Started |
 | 5 | Database Persistence | Not Started |
 

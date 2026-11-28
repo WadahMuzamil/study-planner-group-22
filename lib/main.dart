@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -33,10 +34,29 @@ class _MyHomePageState extends State<MyHomePage> {
     {'subject': 'Mobile App Development', 'hours': 4, 'done': false},
   ];
 
+  // LOGIC: Calculate total planned study hours
+  int get totalHours {
+    return goals.fold(0, (sum, goal) => sum + (goal['hours'] as int));
+  }
+
+  // LOGIC: Count completed goals
+  int get completedGoals {
+    return goals.where((goal) => goal['done'] == true).length;
+  }
+
+  // LOGIC: Count remaining goals
+  int get remainingGoals {
+    return goals.where((goal) => goal['done'] == false).length;
+  }
+
   // LOGIC: Add a sample goal
   void addGoal() {
     setState(() {
-      goals.add({'subject': 'Software Engineering', 'hours': 2, 'done': false});
+      goals.add({
+        'subject': 'Software Engineering',
+        'hours': 2,
+        'done': false,
+      });
     });
   }
 
@@ -59,7 +79,9 @@ class _MyHomePageState extends State<MyHomePage> {
     // STATIC: Main screen
     return Scaffold(
       // STATIC: AppBar
-      appBar: AppBar(title: const Text('My Study Planner')),
+      appBar: AppBar(
+        title: const Text('My Study Planner'),
+      ),
 
       // STATIC: Screen body
       body: Padding(
@@ -70,53 +92,90 @@ class _MyHomePageState extends State<MyHomePage> {
             // STATIC: Heading
             const Text(
               'My Study Goals',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            // STATIC: Statistics summary row
+            Row(
+              children: [
+                Expanded(
+                  child: StatCard(
+                    title: 'Total Hours',
+                    value: '$totalHours',
+                  ),
+                ),
+                Expanded(
+                  child: StatCard(
+                    title: 'Completed',
+                    value: '$completedGoals',
+                  ),
+                ),
+                Expanded(
+                  child: StatCard(
+                    title: 'Remaining',
+                    value: '$remainingGoals',
+                  ),
+                ),
+              ],
             ),
 
             const SizedBox(height: 15),
 
             // CONNECTION 1: Connect goal data to the screen
             Expanded(
-              child: ListView.builder(
-                itemCount: goals.length,
-                itemBuilder: (context, index) {
-                  final goal = goals[index];
+              child: goals.isEmpty
+                  ? const Center(
+                      child: Text(
+                        'No study goals yet. Add a new goal!',
+                        style: TextStyle(fontSize: 16),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : ListView.builder(
+                      itemCount: goals.length,
+                      itemBuilder: (context, index) {
+                        final goal = goals[index];
 
-                  return Card(
-                    child: ListTile(
-                      // CONNECTION 2: Connect user actions to logic
-                      onTap: () {
-                        toggleGoal(index);
+                        return Card(
+                          child: ListTile(
+                            // CONNECTION 2: Connect user actions to logic
+                            onTap: () {
+                              toggleGoal(index);
+                            },
+
+                            leading: Checkbox(
+                              value: goal['done'],
+                              onChanged: (value) {
+                                toggleGoal(index);
+                              },
+                            ),
+
+                            title: Text(
+                              goal['subject'],
+                              style: TextStyle(
+                                decoration: goal['done']
+                                    ? TextDecoration.lineThrough
+                                    : TextDecoration.none,
+                              ),
+                            ),
+
+                            subtitle: Text('${goal['hours']} hours'),
+
+                            trailing: IconButton(
+                              icon: const Icon(Icons.delete),
+                              onPressed: () {
+                                deleteGoal(index);
+                              },
+                            ),
+                          ),
+                        );
                       },
-
-                      leading: Checkbox(
-                        value: goal['done'],
-                        onChanged: (value) {
-                          toggleGoal(index);
-                        },
-                      ),
-
-                      title: Text(
-                        goal['subject'],
-                        style: TextStyle(
-                          decoration: goal['done']
-                              ? TextDecoration.lineThrough
-                              : TextDecoration.none,
-                        ),
-                      ),
-
-                      subtitle: Text('${goal['hours']} hours'),
-
-                      trailing: IconButton(
-                        icon: const Icon(Icons.delete),
-                        onPressed: () {
-                          deleteGoal(index);
-                        },
-                      ),
                     ),
-                  );
-                },
-              ),
             ),
           ],
         ),
@@ -126,6 +185,47 @@ class _MyHomePageState extends State<MyHomePage> {
       floatingActionButton: FloatingActionButton(
         onPressed: addGoal,
         child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+
+// STATIC: Reusable statistics card
+class StatCard extends StatelessWidget {
+  final String title;
+  final String value;
+
+  const StatCard({
+    super.key,
+    required this.title,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: 4,
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 5),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12),
+            ),
+          ],
+        ),
       ),
     );
   }
