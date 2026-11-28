@@ -1,9 +1,8 @@
-﻿
 # My Study Planner
 
 A Flutter application developed for the Mobile App Development (Dart & Flutter) course at the University of Lay Adventists of Kigali (UNILAK).
 
-The application helps students organize study goals by subject, planned study hours, and completion status.
+The application helps students organize study goals by subject, planned study hours, and completion status. Study goals are stored locally using SQLite, so they remain available after the app is closed and reopened.
 
 ## Group Members
 
@@ -20,6 +19,9 @@ The application helps students organize study goals by subject, planned study ho
 - Flutter
 - Dart
 - Material Design
+- SQLite
+- sqflite
+- path
 - Visual Studio Code
 
 ## Completed Phases
@@ -69,6 +71,20 @@ The application helps students organize study goals by subject, planned study ho
 - Disposed of both TextEditingControllers.
 - Updated the main screen and statistics after adding a goal.
 
+### Phase 5 — Database Persistence
+
+- Added SQLite support using sqflite and path.
+- Created a separate DatabaseHelper class in database_helper.dart.
+- Created the goals table with id, subject, hours, and done fields.
+- Inserted the initial sample goals when the database is first created.
+- Loaded saved goals from SQLite when the app starts.
+- Saved newly added goals in the database.
+- Updated completion status in the database.
+- Deleted goals from the database when removed from the app.
+- Converted the done value between Dart bool and SQLite integer.
+- Used async/await for database operations.
+- Verified that goals and completion status remain saved after closing and reopening the app.
+
 ## Screenshots
 
 ### Phase 1 — Static Screen
@@ -111,6 +127,22 @@ The application helps students organize study goals by subject, planned study ho
 
 ![Phase 4 Goal Added](screenshots/phase4_goal_added.png)
 
+### Phase 5 — Goal Added
+
+![Phase 5 Goal Added](screenshots/phase5_goal_added.png)
+
+### Phase 5 — Data Persistence After Restart
+
+![Phase 5 Persistence](screenshots/phase5_persistence.png)
+
+### Phase 5 — Completed Goal
+
+![Phase 5 Completed](screenshots/phase5_completed.png)
+
+### Phase 5 — Deleted Goal
+
+![Phase 5 Deleted](screenshots/phase5_deleted.png)
+
 ## Project Progress
 
 | Phase | Description | Status |
@@ -119,7 +151,7 @@ The application helps students organize study goals by subject, planned study ho
 | 2 | Working List | Completed |
 | 3 | Statistics & Cards | Completed |
 | 4 | Second Screen | Completed |
-| 5 | Database Persistence | Not Started |
+| 5 | Database Persistence | Completed |
 
 ## Repository
 
