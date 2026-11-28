@@ -1,4 +1,3 @@
-
 # My Study Planner — Project Status
 
 **Project:** My Study Planner  
@@ -16,9 +15,9 @@
 
 ## Overall Progress
 
-- Completed: 4 of 5 phases
-- Current status: In progress
-- Current submission: Phases 1, 2, 3, and 4
+- Completed: 5 of 5 phases
+- Current status: Implementation and testing completed
+- Current submission: Phases 1, 2, 3, 4, and 5
 
 ## Phase Progress
 
@@ -28,7 +27,7 @@
 | Phase 2 | Working List | Completed |
 | Phase 3 | Statistics & Cards | Completed |
 | Phase 4 | Second Screen | Completed |
-| Phase 5 | Database Persistence | Not Started |
+| Phase 5 | Database Persistence | Completed |
 
 ## Completed Work
 
@@ -68,6 +67,19 @@
 - Disposed of TextEditingControllers.
 - Verified that new goals appear and statistics update.
 
+### Phase 5 — Database Persistence
+
+- Added sqflite and path dependencies.
+- Created database_helper.dart to keep database operations separate from the UI.
+- Created the SQLite goals table.
+- Implemented database initialization, insertion, loading, updating, and deletion.
+- Saved and restored the completion status of each goal.
+- Loaded saved goals when the app starts.
+- Verified that newly added goals remain after restarting the app.
+- Verified that completed goals retain their status.
+- Verified that deleted goals remain deleted.
+- Confirmed that the app passes flutter analyze with no issues.
+
 ## Documentation
 
 - [x] Phase 1 screenshot saved.
@@ -80,11 +92,18 @@
 - [x] Phase 4 Add Goal screen screenshot saved.
 - [x] Phase 4 validation screenshot saved.
 - [x] Phase 4 goal-added screenshot saved.
+- [x] Phase 5 goal-added screenshot saved.
+- [x] Phase 5 persistence-after-restart screenshot saved.
+- [x] Phase 5 completed-goal screenshot saved.
+- [x] Phase 5 deleted-goal screenshot saved.
 - [x] README.md updated.
 - [x] STATUS.md updated.
 
-## Upcoming Work
+## Final Verification
 
-- Phase 5: Implement SQLite database storage and persistence.
+- [x] All five phases implemented.
+- [x] App tested successfully.
+- [x] flutter analyze reports no issues.
+- [x] SQLite persistence tested after app restart.
 
 **Last updated:** 28 November 2026
