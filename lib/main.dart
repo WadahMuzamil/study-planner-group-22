@@ -49,15 +49,21 @@ class _MyHomePageState extends State<MyHomePage> {
     return goals.where((goal) => goal['done'] == false).length;
   }
 
-  // LOGIC: Add a sample goal
-  void addGoal() {
-    setState(() {
-      goals.add({
-        'subject': 'Software Engineering',
-        'hours': 2,
-        'done': false,
+  // LOGIC: Open the Add Goal screen and receive the new goal
+  Future<void> openAddGoalScreen() async {
+    final newGoal = await Navigator.push<Map<String, dynamic>>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const AddGoalScreen(),
+      ),
+    );
+
+    // LOGIC: Add the returned goal to the list
+    if (newGoal != null) {
+      setState(() {
+        goals.add(newGoal);
       });
-    });
+    }
   }
 
   // LOGIC: Mark a goal as done or not done
@@ -183,7 +189,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
       // STATIC: Floating Action Button
       floatingActionButton: FloatingActionButton(
-        onPressed: addGoal,
+        onPressed: openAddGoalScreen,
         child: const Icon(Icons.add),
       ),
     );
@@ -223,6 +229,109 @@ class StatCard extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// STATIC: Second screen for adding a new goal
+class AddGoalScreen extends StatefulWidget {
+  const AddGoalScreen({super.key});
+
+  @override
+  State<AddGoalScreen> createState() => _AddGoalScreenState();
+}
+
+class _AddGoalScreenState extends State<AddGoalScreen> {
+  // LOGIC: Controllers for the input fields
+  final TextEditingController subjectController =
+      TextEditingController();
+
+  final TextEditingController hoursController =
+      TextEditingController();
+
+  // LOGIC: Validate input and return the new goal
+  void saveGoal() {
+    String subject = subjectController.text.trim();
+    int? hours = int.tryParse(hoursController.text.trim());
+
+    if (subject.isEmpty || hours == null || hours <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Please enter a subject and valid hours greater than 0.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    // LOGIC: Create the new goal
+    Map<String, dynamic> newGoal = {
+      'subject': subject,
+      'hours': hours,
+      'done': false,
+    };
+
+    // CONNECTION: Return the new goal to the main screen
+    Navigator.pop(context, newGoal);
+  }
+
+  // LOGIC: Dispose controllers when screen is closed
+  @override
+  void dispose() {
+    subjectController.dispose();
+    hoursController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // STATIC: Add Goal screen
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Add New Goal'),
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            // STATIC: Subject input field
+            TextField(
+              controller: subjectController,
+              decoration: const InputDecoration(
+                labelText: 'Subject',
+                hintText: 'Enter subject name',
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // STATIC: Study hours input field
+            TextField(
+              controller: hoursController,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Study Hours',
+                hintText: 'Enter number of hours',
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            // CONNECTION: Save button
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: saveGoal,
+                child: const Text('Save Goal'),
+              ),
             ),
           ],
         ),
