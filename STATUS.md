@@ -16,9 +16,9 @@
 
 ## Overall Progress
 
-- Completed: 3 of 5 phases
+- Completed: 4 of 5 phases
 - Current status: In progress
-- Current submission: Phases 1, 2, and 3
+- Current submission: Phases 1, 2, 3, and 4
 
 ## Phase Progress
 
@@ -27,7 +27,7 @@
 | Phase 1 | Static Screen | Completed |
 | Phase 2 | Working List | Completed |
 | Phase 3 | Statistics & Cards | Completed |
-| Phase 4 | Second Screen | Not Started |
+| Phase 4 | Second Screen | Completed |
 | Phase 5 | Database Persistence | Not Started |
 
 ## Completed Work
@@ -57,6 +57,17 @@
 - Added an empty-state message.
 - Verified that statistics update after goal changes.
 
+### Phase 4 — Second Screen
+
+- Created the AddGoalScreen.
+- Added subject and study-hours input fields.
+- Implemented input validation.
+- Rejected empty subjects and invalid study hours.
+- Used Navigator.push() and Navigator.pop().
+- Used async/await to receive new goals.
+- Disposed of TextEditingControllers.
+- Verified that new goals appear and statistics update.
+
 ## Documentation
 
 - [x] Phase 1 screenshot saved.
@@ -66,12 +77,14 @@
 - [x] Phase 3 completed-goal screenshot saved.
 - [x] Phase 3 updated statistics screenshot saved.
 - [x] Phase 3 empty-state screenshot saved.
+- [x] Phase 4 Add Goal screen screenshot saved.
+- [x] Phase 4 validation screenshot saved.
+- [x] Phase 4 goal-added screenshot saved.
 - [x] README.md updated.
 - [x] STATUS.md updated.
 
 ## Upcoming Work
 
-- Phase 4: Create the add-goal screen with validation.
-- Phase 5: Implement SQLite database storage.
+- Phase 5: Implement SQLite database storage and persistence.
 
 **Last updated:** 28 November 2026

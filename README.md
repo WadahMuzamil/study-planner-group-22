@@ -55,6 +55,20 @@ The application helps students organize study goals by subject, planned study ho
 - Added an empty-state message when no goals exist.
 - Updated statistics automatically after adding, completing, or deleting goals.
 
+### Phase 4 — Second Screen
+
+- Created a separate AddGoalScreen.
+- Added subject and study-hours TextFields.
+- Used TextEditingControllers to manage input.
+- Validated that the subject is not empty.
+- Validated that study hours are numeric and greater than zero.
+- Displayed an error message for invalid input.
+- Used Navigator.push() to open the Add Goal screen.
+- Used Navigator.pop() to return the new goal.
+- Used async/await to receive the returned goal.
+- Disposed of both TextEditingControllers.
+- Updated the main screen and statistics after adding a goal.
+
 ## Screenshots
 
 ### Phase 1 — Static Screen
@@ -85,6 +99,18 @@ The application helps students organize study goals by subject, planned study ho
 
 ![Phase 3 Empty](screenshots/phase3_empty.png)
 
+### Phase 4 — Add Goal Screen
+
+![Phase 4 Add Screen](screenshots/phase4_add_screen.png)
+
+### Phase 4 — Input Validation
+
+![Phase 4 Validation](screenshots/phase4_validation.png)
+
+### Phase 4 — Goal Added
+
+![Phase 4 Goal Added](screenshots/phase4_goal_added.png)
+
 ## Project Progress
 
 | Phase | Description | Status |
@@ -92,7 +118,7 @@ The application helps students organize study goals by subject, planned study ho
 | 1 | Static Screen | Completed |
 | 2 | Working List | Completed |
 | 3 | Statistics & Cards | Completed |
-| 4 | Second Screen | Not Started |
+| 4 | Second Screen | Completed |
 | 5 | Database Persistence | Not Started |
 
 ## Repository
