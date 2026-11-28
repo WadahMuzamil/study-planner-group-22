@@ -1,7 +1,12 @@
-
 import 'package:flutter/material.dart';
 
-void main() {
+import 'database_helper.dart';
+
+// LOGIC: Start the database before opening the app
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await DatabaseHelper.instance.database;
+
   runApp(const MyApp());
 }
 
@@ -28,13 +33,11 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   // LOGIC: Store study goals
-  List<Map<String, dynamic>> goals = [
-    {'subject': 'Dart Programming', 'hours': 3, 'done': false},
-    {'subject': 'Database Systems', 'hours': 2, 'done': false},
-    {'subject': 'Mobile App Development', 'hours': 4, 'done': false},
-  ];
+  List<Map<String, dynamic>> goals = [];
 
-  // LOGIC: Calculate total planned study hours
+  bool isLoading = true;
+
+  // LOGIC: Calculate total study hours
   int get totalHours {
     return goals.fold(0, (sum, goal) => sum + (goal['hours'] as int));
   }
@@ -49,32 +52,70 @@ class _MyHomePageState extends State<MyHomePage> {
     return goals.where((goal) => goal['done'] == false).length;
   }
 
-  // LOGIC: Open the Add Goal screen and receive the new goal
-  Future<void> openAddGoalScreen() async {
-    final newGoal = await Navigator.push<Map<String, dynamic>>(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const AddGoalScreen(),
-      ),
-    );
+  // LOGIC: Load goals from the database
+  Future<void> loadGoals() async {
+    List<Map<String, dynamic>> savedGoals = await DatabaseHelper.instance
+        .getGoals();
 
-    // LOGIC: Add the returned goal to the list
-    if (newGoal != null) {
-      setState(() {
-        goals.add(newGoal);
-      });
-    }
+    if (!mounted) return;
+
+    setState(() {
+      goals = savedGoals;
+      isLoading = false;
+    });
   }
 
-  // LOGIC: Mark a goal as done or not done
-  void toggleGoal(int index) {
+  @override
+  void initState() {
+    super.initState();
+
+    // CONNECTION: Load saved goals when the screen starts
+    loadGoals();
+  }
+
+  // LOGIC: Open the Add Goal screen
+  Future<void> addGoal() async {
+    final Map<String, dynamic>? newGoal =
+        await Navigator.push<Map<String, dynamic>>(
+          context,
+          MaterialPageRoute(builder: (context) => const AddGoalScreen()),
+        );
+
+    if (newGoal == null) return;
+
+    // LOGIC: Save the new goal in the database
+    int id = await DatabaseHelper.instance.insertGoal(newGoal);
+
+    if (!mounted) return;
+
     setState(() {
-      goals[index]['done'] = !goals[index]['done'];
+      newGoal['id'] = id;
+      goals.add(newGoal);
+    });
+  }
+
+  // LOGIC: Change a goal's completion status
+  Future<void> toggleGoal(int index) async {
+    int id = goals[index]['id'];
+    bool newStatus = !goals[index]['done'];
+
+    await DatabaseHelper.instance.updateGoal(id, newStatus);
+
+    if (!mounted) return;
+
+    setState(() {
+      goals[index]['done'] = newStatus;
     });
   }
 
   // LOGIC: Delete a goal
-  void deleteGoal(int index) {
+  Future<void> deleteGoal(int index) async {
+    int id = goals[index]['id'];
+
+    await DatabaseHelper.instance.deleteGoal(id);
+
+    if (!mounted) return;
+
     setState(() {
       goals.removeAt(index);
     });
@@ -85,23 +126,18 @@ class _MyHomePageState extends State<MyHomePage> {
     // STATIC: Main screen
     return Scaffold(
       // STATIC: AppBar
-      appBar: AppBar(
-        title: const Text('My Study Planner'),
-      ),
+      appBar: AppBar(title: const Text('My Study Planner')),
 
       // STATIC: Screen body
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // STATIC: Heading
             const Text(
               'My Study Goals',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 15),
@@ -110,22 +146,13 @@ class _MyHomePageState extends State<MyHomePage> {
             Row(
               children: [
                 Expanded(
-                  child: StatCard(
-                    title: 'Total Hours',
-                    value: '$totalHours',
-                  ),
+                  child: StatCard(title: 'Total Hours', value: '$totalHours'),
                 ),
                 Expanded(
-                  child: StatCard(
-                    title: 'Completed',
-                    value: '$completedGoals',
-                  ),
+                  child: StatCard(title: 'Completed', value: '$completedGoals'),
                 ),
                 Expanded(
-                  child: StatCard(
-                    title: 'Remaining',
-                    value: '$remainingGoals',
-                  ),
+                  child: StatCard(title: 'Remaining', value: '$remainingGoals'),
                 ),
               ],
             ),
@@ -134,11 +161,12 @@ class _MyHomePageState extends State<MyHomePage> {
 
             // CONNECTION 1: Connect goal data to the screen
             Expanded(
-              child: goals.isEmpty
+              child: isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : goals.isEmpty
                   ? const Center(
                       child: Text(
                         'No study goals yet. Add a new goal!',
-                        style: TextStyle(fontSize: 16),
                         textAlign: TextAlign.center,
                       ),
                     )
@@ -149,7 +177,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
                         return Card(
                           child: ListTile(
-                            // CONNECTION 2: Connect user actions to logic
+                            // CONNECTION 2: Connect actions to logic
                             onTap: () {
                               toggleGoal(index);
                             },
@@ -157,7 +185,9 @@ class _MyHomePageState extends State<MyHomePage> {
                             leading: Checkbox(
                               value: goal['done'],
                               onChanged: (value) {
-                                toggleGoal(index);
+                                if (value != null) {
+                                  toggleGoal(index);
+                                }
                               },
                             ),
 
@@ -189,7 +219,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
       // STATIC: Floating Action Button
       floatingActionButton: FloatingActionButton(
-        onPressed: openAddGoalScreen,
+        onPressed: isLoading ? null : addGoal,
         child: const Icon(Icons.add),
       ),
     );
@@ -201,35 +231,21 @@ class StatCard extends StatelessWidget {
   final String title;
   final String value;
 
-  const StatCard({
-    super.key,
-    required this.title,
-    required this.value,
-  });
+  const StatCard({super.key, required this.title, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 16,
-          horizontal: 4,
-        ),
+        padding: const EdgeInsets.all(12),
         child: Column(
           children: [
             Text(
               value,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 5),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12),
-            ),
+            Text(title, textAlign: TextAlign.center),
           ],
         ),
       ),
@@ -247,13 +263,11 @@ class AddGoalScreen extends StatefulWidget {
 
 class _AddGoalScreenState extends State<AddGoalScreen> {
   // LOGIC: Controllers for the input fields
-  final TextEditingController subjectController =
-      TextEditingController();
+  final TextEditingController subjectController = TextEditingController();
 
-  final TextEditingController hoursController =
-      TextEditingController();
+  final TextEditingController hoursController = TextEditingController();
 
-  // LOGIC: Validate input and return the new goal
+  // LOGIC: Validate input and save the new goal
   void saveGoal() {
     String subject = subjectController.text.trim();
     int? hours = int.tryParse(hoursController.text.trim());
@@ -276,11 +290,11 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
       'done': false,
     };
 
-    // CONNECTION: Return the new goal to the main screen
+    // CONNECTION: Return the goal to the home screen
     Navigator.pop(context, newGoal);
   }
 
-  // LOGIC: Dispose controllers when screen is closed
+  // LOGIC: Dispose controllers when the screen closes
   @override
   void dispose() {
     subjectController.dispose();
@@ -292,12 +306,10 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
   Widget build(BuildContext context) {
     // STATIC: Add Goal screen
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add New Goal'),
-      ),
+      appBar: AppBar(title: const Text('Add New Goal')),
 
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             // STATIC: Subject input field
