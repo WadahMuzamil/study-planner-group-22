@@ -9,29 +9,6 @@ class FirebaseService {
       .instance
       .collection('goals');
 
-  // Transfer existing SQLite goals only if Firestore is empty.
-  Future<void> migrateLocalGoals(List<Map<String, dynamic>> localGoals) async {
-    final snapshot = await _goals.limit(1).get();
-
-    if (snapshot.docs.isNotEmpty || localGoals.isEmpty) {
-      return;
-    }
-
-    final batch = FirebaseFirestore.instance.batch();
-
-    for (final goal in localGoals) {
-      final document = _goals.doc();
-
-      batch.set(document, {
-        'subject': goal['subject'],
-        'hours': goal['hours'],
-        'done': goal['done'] == true,
-      });
-    }
-
-    await batch.commit();
-  }
-
   // Read all goals from Firestore.
   Future<List<Map<String, dynamic>>> getGoals() async {
     final snapshot = await _goals.get();

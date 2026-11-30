@@ -1,39 +1,25 @@
 
 name: study_planner
 description: "A new Flutter project."
-# The following line prevents the package from accidentally being published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43
-# followed by an optional build number separated by a +.
-# Both the build name and build number can be overridden in Flutter.
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
   sdk: ^3.13.7
 
-# Dependencies specify other packages that your package needs.
 dependencies:
   flutter:
     sdk: flutter
 
-  # Cupertino Icons
   cupertino_icons: ^1.0.8
-
-  # SQLite database
-  sqflite: ^2.3.0
-  path: ^1.8.0
   firebase_core: ^5.2.0
   cloud_firestore: ^7.2.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
   flutter_lints: ^6.0.0
 
-# Flutter configuration
 flutter:
   uses-material-design: true
+
