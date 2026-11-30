@@ -1,6 +1,6 @@
+
 # My Study Planner — Project Status
 
-**Project:** My Study Planner  
 **Course:** Mobile App Development (Dart & Flutter)  
 **Institution:** UNILAK  
 **Group:** 22
@@ -15,95 +15,62 @@
 
 ## Overall Progress
 
-- Completed: 5 of 5 phases
-- Current status: Implementation and testing completed
-- Current submission: Phases 1, 2, 3, 4, and 5
-
-## Phase Progress
-
 | Phase | Description | Status |
 |---|---|---|
 | Phase 1 | Static Screen | Completed |
 | Phase 2 | Working List | Completed |
 | Phase 3 | Statistics & Cards | Completed |
 | Phase 4 | Second Screen | Completed |
-| Phase 5 | Database Persistence | Completed |
+| Phase 5 | Firebase Database | Completed |
 
 ## Completed Work
 
 ### Phase 1 — Static Screen
-
-- Created the Flutter project.
-- Built the static home screen.
-- Added three sample study goal cards.
-- Added the AppBar and Floating Action Button.
+- Created the Flutter application interface.
+- Added the AppBar and sample goal cards.
+- Added the FloatingActionButton.
 
 ### Phase 2 — Working List
-
-- Converted the screen into a StatefulWidget.
-- Stored study goals in a List of Maps.
+- Converted the home screen into a StatefulWidget.
+- Stored goals in a List of Maps.
 - Implemented adding, completing, and deleting goals.
 - Used setState() to update the interface.
-- Added visual feedback for completed goals.
 
 ### Phase 3 — Statistics & Cards
-
-- Added three statistics cards.
-- Calculated total hours using fold().
-- Counted completed and remaining goals using where().
-- Created a reusable StatCard StatelessWidget.
-- Used Row and Expanded for equal card widths.
+- Added total hours, completed, and remaining statistics.
+- Used fold() and where() for calculations.
+- Created a reusable StatCard widget.
 - Added an empty-state message.
-- Verified that statistics update after goal changes.
 
 ### Phase 4 — Second Screen
-
-- Created the AddGoalScreen.
-- Added subject and study-hours input fields.
+- Created AddGoalScreen.
+- Added subject and study-hours fields.
 - Implemented input validation.
-- Rejected empty subjects and invalid study hours.
 - Used Navigator.push() and Navigator.pop().
 - Used async/await to receive new goals.
-- Disposed of TextEditingControllers.
-- Verified that new goals appear and statistics update.
 
-### Phase 5 — Database Persistence
+### Phase 5 — Firebase Database
+- Initialized Firebase.
+- Connected the app to Firebase project study-planner-5404c.
+- Created the Firestore goals collection.
+- Implemented loading, adding, updating, and deleting goals.
+- Tested saving goals in Firestore.
+- Verified that goals remain available after restarting the app.
 
-- Added sqflite and path dependencies.
-- Created database_helper.dart to keep database operations separate from the UI.
-- Created the SQLite goals table.
-- Implemented database initialization, insertion, loading, updating, and deletion.
-- Saved and restored the completion status of each goal.
-- Loaded saved goals when the app starts.
-- Verified that newly added goals remain after restarting the app.
-- Verified that completed goals retain their status.
-- Verified that deleted goals remain deleted.
-- Confirmed that the app passes flutter analyze with no issues.
+## Firebase Configuration
 
-## Documentation
-
-- [x] Phase 1 screenshot saved.
-- [x] Phase 2 before-toggle screenshot saved.
-- [x] Phase 2 after-toggle screenshot saved.
-- [x] Phase 3 initial statistics screenshot saved.
-- [x] Phase 3 completed-goal screenshot saved.
-- [x] Phase 3 updated statistics screenshot saved.
-- [x] Phase 3 empty-state screenshot saved.
-- [x] Phase 4 Add Goal screen screenshot saved.
-- [x] Phase 4 validation screenshot saved.
-- [x] Phase 4 goal-added screenshot saved.
-- [x] Phase 5 goal-added screenshot saved.
-- [x] Phase 5 persistence-after-restart screenshot saved.
-- [x] Phase 5 completed-goal screenshot saved.
-- [x] Phase 5 deleted-goal screenshot saved.
-- [x] README.md updated.
-- [x] STATUS.md updated.
+- Project ID: study-planner-5404c
+- Collection: goals
+- Fields: subject, hours, done
 
 ## Final Verification
 
-- [x] All five phases implemented.
-- [x] App tested successfully.
-- [x] flutter analyze reports no issues.
-- [x] SQLite persistence tested after app restart.
+- [x] Phase 1 completed
+- [x] Phase 2 completed
+- [x] Phase 3 completed
+- [x] Phase 4 completed
+- [x] Phase 5 completed
+- [x] Firebase connected
+- [x] Firestore operations implemented
 
-**Last updated:** 28 November 2026
+**Last updated:** 30 November 2026

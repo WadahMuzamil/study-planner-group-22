@@ -3,17 +3,11 @@ import 'package:firebase_core/firebase_core.dart' hide FirebaseService;
 
 import 'firebase_options.dart';
 import 'firebase_service.dart';
-import 'database_helper.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  // Transfer existing SQLite goals before switching to Firestore.
-  final localGoals = await DatabaseHelper.instance.getGoals();
-
-  await FirebaseService.instance.migrateLocalGoals(localGoals);
 
   runApp(const MyApp());
 }
@@ -54,7 +48,6 @@ class _MyHomePageState extends State<MyHomePage> {
     return goals.where((goal) => goal['done'] == false).length;
   }
 
-  // Load goals from Firestore.
   Future<void> loadGoals() async {
     try {
       final savedGoals = await FirebaseService.instance.getGoals();
@@ -83,7 +76,6 @@ class _MyHomePageState extends State<MyHomePage> {
     loadGoals();
   }
 
-  // Add a goal to Firestore.
   Future<void> addGoal() async {
     final Map<String, dynamic>? newGoal =
         await Navigator.push<Map<String, dynamic>>(
@@ -110,7 +102,6 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-  // Change goal completion status in Firestore.
   Future<void> toggleGoal(int index) async {
     final id = goals[index]['id'] as String;
     final newStatus = !(goals[index]['done'] as bool);
@@ -131,7 +122,6 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-  // Delete a goal from Firestore.
   Future<void> deleteGoal(int index) async {
     final id = goals[index]['id'] as String;
 
