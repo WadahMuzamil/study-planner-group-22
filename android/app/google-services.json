@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "941583008893",
+    "project_id": "study-planner-5404c",
+    "storage_bucket": "study-planner-5404c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:941583008893:android:267aef0b5ea91db6f2dd14",
+        "android_client_info": {
+          "package_name": "com.example.study_planner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0liTK5Oa3X_5TIhT9Q_swXrB1CkI9Fno"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
